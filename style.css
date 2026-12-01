@@ -51,7 +51,7 @@ main {
     margin-top: 0;
     padding-top: 12px;
     color: var(--muted);
-    font-size: 0.9rem;
+    font-size: 0.8rem;
 }
 
 main {
@@ -87,7 +87,7 @@ main {
 /* Text */
 h1 {
     margin-bottom: 8px;
-    font-size: 1.7rem;
+    font-size: 1.5rem;
     font-weight: 900;
 }
 
@@ -103,12 +103,13 @@ h1 {
     font-weight: 500;
     text-decoration: none;
     transition: background .2s, color .2s, transform .2s;
+    font-size: 0.95rem;
 }
 
 .copyright {
     margin-top: 20px;
     color: var(--muted);
-    font-size: 0.9rem;
+    font-size: 0.8rem;
 }
 
 /* links */
@@ -220,7 +221,7 @@ h1 {
     justify-content: center;
     gap: 8px;
     padding: 8px 4px;
-    font-size: 15px;
+    font-size: 14px;
 }
 
 /* Animations */
