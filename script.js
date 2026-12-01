@@ -1,3 +1,4 @@
+
 const canvas = document.getElementById("rain");
 const ctx = canvas.getContext("2d");
 
@@ -5,11 +6,13 @@ let drops = [];
 let width = 0;
 let height = 0;
 let lastTime = 0;
+let animationId = null;
 
 const reducedMotion = window.matchMedia(
     "(prefers-reduced-motion: reduce)"
 ).matches;
 
+// ساخت قطره باران
 function createDrop() {
     return {
         x: Math.random() * width,
@@ -21,18 +24,22 @@ function createDrop() {
     };
 }
 
+// تنظیم اندازه Canvas
 function resizeCanvas() {
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    const dpr = Math.min(
+        window.devicePixelRatio || 1,
+        1.25
+    );
 
     width = window.innerWidth;
     height = window.innerHeight;
 
-    canvas.width = width * dpr;
-    canvas.height = height * dpr;
+    canvas.width = Math.round(width * dpr);
+    canvas.height = Math.round(height * dpr);
 
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    const count = width < 600 ? 65 : 130;
+    const count = width < 600 ? 35 : 70;
 
     drops = Array.from(
         { length: count },
@@ -40,10 +47,15 @@ function resizeCanvas() {
     );
 }
 
+// اجرای انیمیشن
 function animate(time) {
     if (!lastTime) lastTime = time;
 
-    const delta = Math.min((time - lastTime) / 1000, 0.05);
+    const delta = Math.min(
+        (time - lastTime) / 1000,
+        0.05
+    );
+
     lastTime = time;
 
     ctx.clearRect(0, 0, width, height);
@@ -78,13 +90,47 @@ function animate(time) {
         }
     });
 
-    requestAnimationFrame(animate);
+    animationId = requestAnimationFrame(animate);
 }
 
+// شروع باران
+function startRain() {
+    if (reducedMotion) return;
+    if (document.hidden) return;
+    if (animationId !== null) return;
+
+    lastTime = 0;
+    animationId = requestAnimationFrame(animate);
+}
+
+// توقف باران
+function stopRain() {
+    if (animationId !== null) {
+        cancelAnimationFrame(animationId);
+        animationId = null;
+    }
+}
+
+// تغییر اندازه صفحه
+let resizeTimer;
+
+window.addEventListener("resize", () => {
+    clearTimeout(resizeTimer);
+
+    resizeTimer = setTimeout(() => {
+        resizeCanvas();
+    }, 150);
+});
+
+// توقف هنگام خروج از تب
+document.addEventListener("visibilitychange", () => {
+    if (document.hidden) {
+        stopRain();
+    } else {
+        startRain();
+    }
+});
+
+// راه‌اندازی اولیه
 resizeCanvas();
-
-window.addEventListener("resize", resizeCanvas);
-
-if (!reducedMotion) {
-    requestAnimationFrame(animate);
-}
+startRain();
