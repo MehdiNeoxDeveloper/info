@@ -5,26 +5,24 @@ const ctx = canvas.getContext("2d");
 let drops = [];
 let width = 0;
 let height = 0;
-let lastTime = 0;
 let animationId = null;
+let lastFrame = 0;
 
 const reducedMotion = window.matchMedia(
     "(prefers-reduced-motion: reduce)"
 ).matches;
 
-// ساخت قطره باران
+// ساخت قطره‌ها
 function createDrop() {
     return {
         x: Math.random() * width,
         y: Math.random() * height,
         length: 8 + Math.random() * 15,
-        speed: 350 + Math.random() * 400,
-        opacity: 0.12 + Math.random() * 0.22,
-        thickness: 0.5 + Math.random() * 0.7
+        speed: 350 + Math.random() * 300
     };
 }
 
-// تنظیم اندازه Canvas
+// تنظیم اندازه صفحه
 function resizeCanvas() {
     const dpr = Math.min(
         window.devicePixelRatio || 1,
@@ -39,7 +37,7 @@ function resizeCanvas() {
 
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    const count = width < 600 ? 35 : 70;
+    const count = width < 600 ? 35 : 65;
 
     drops = Array.from(
         { length: count },
@@ -47,24 +45,33 @@ function resizeCanvas() {
     );
 }
 
-// اجرای انیمیشن
+// رسم باران
 function animate(time) {
-    if (!lastTime) lastTime = time;
+    animationId = null;
+
+    if (document.hidden || reducedMotion) return;
+
+    // محدودیت انیمیشن به حدود 30 فریم
+    if (time - lastFrame < 33) {
+        animationId = requestAnimationFrame(animate);
+        return;
+    }
 
     const delta = Math.min(
-        (time - lastTime) / 1000,
+        (time - (lastFrame || time)) / 1000,
         0.05
     );
 
-    lastTime = time;
+    lastFrame = time;
 
     ctx.clearRect(0, 0, width, height);
+
+    // رسم همه قطره‌ها در یک مسیر
+    ctx.beginPath();
 
     drops.forEach(drop => {
         drop.x -= drop.speed * delta * 0.22;
         drop.y += drop.speed * delta;
-
-        ctx.beginPath();
 
         ctx.moveTo(drop.x, drop.y);
 
@@ -72,13 +79,6 @@ function animate(time) {
             drop.x - drop.length * 0.22,
             drop.y + drop.length
         );
-
-        ctx.strokeStyle =
-            `rgba(220, 235, 255, ${drop.opacity})`;
-
-        ctx.lineWidth = drop.thickness;
-        ctx.lineCap = "round";
-        ctx.stroke();
 
         if (drop.y > height + 20) {
             drop.y = -20;
@@ -90,6 +90,11 @@ function animate(time) {
         }
     });
 
+    ctx.strokeStyle = "rgba(220, 235, 255, 0.2)";
+    ctx.lineWidth = 0.8;
+    ctx.lineCap = "round";
+    ctx.stroke();
+
     animationId = requestAnimationFrame(animate);
 }
 
@@ -99,7 +104,7 @@ function startRain() {
     if (document.hidden) return;
     if (animationId !== null) return;
 
-    lastTime = 0;
+    lastFrame = 0;
     animationId = requestAnimationFrame(animate);
 }
 
@@ -119,10 +124,10 @@ window.addEventListener("resize", () => {
 
     resizeTimer = setTimeout(() => {
         resizeCanvas();
-    }, 150);
+    }, 200);
 });
 
-// توقف هنگام خروج از تب
+// مدیریت تب مرورگر
 document.addEventListener("visibilitychange", () => {
     if (document.hidden) {
         stopRain();
@@ -131,6 +136,6 @@ document.addEventListener("visibilitychange", () => {
     }
 });
 
-// راه‌اندازی اولیه
+// اجرا
 resizeCanvas();
 startRain();
