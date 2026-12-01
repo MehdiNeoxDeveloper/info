@@ -345,3 +345,50 @@ footer {
     position: relative;
     z-index: 1;
 }
+/* Full Screen Layout */
+
+html {
+    height: 100%;
+}
+
+body {
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+    padding: clamp(12px, 2.5vh, 24px);
+}
+
+/* Compact layout for short screens */
+
+@media (max-height: 750px) {
+    .avatar-wrap {
+        width: 110px;
+        height: 110px;
+        margin-bottom: 12px;
+    }
+
+    h1 {
+        font-size: 1.35rem;
+        margin-bottom: 6px;
+    }
+
+    .bio {
+        margin-bottom: 20px;
+        font-size: 0.9rem;
+    }
+
+    .social-links {
+        gap: 10px;
+    }
+
+    .social-links a {
+        font-size: 13px;
+        padding: 7px 3px;
+    }
+
+    .copyright {
+        margin-top: 12px;
+        font-size: 0.75rem;
+    }
+}
