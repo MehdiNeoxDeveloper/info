@@ -1,0 +1,745 @@
+/* تم تاریک (پیش‌فرض) */
+:root {
+    color-scheme: dark;
+
+    --text: #fff;
+    --fg: #f1f1f1;
+    --muted: #b4b8be;
+    --bio: #d9dce0;
+    --shadow: rgba(0, 0, 0, 0.85);
+    --overlay: rgba(10, 8, 20, 0.5);
+    --bg-color: #131618;
+    --bg-image: url("images/background.webp");
+    --avatar-ring: #fff;
+    --avatar-filter: none;
+    --ring-bg: rgba(255, 255, 255, 0.2);
+    --ring-inner: #15181b;
+    --soft: rgba(255, 255, 255, 0.14);
+    --dash: rgba(255, 255, 255, 0.45);
+    --card-bg: rgba(14, 17, 21, 0.42);
+    --card-border: rgba(255, 255, 255, 0.14);
+    --card-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
+    --stars: 1;
+
+    --telegram: #28A7E8;
+    --coffee: #C8763E;
+    --coffee-board: #F4EBDC;
+    --github: #0e0e0e;
+}
+
+/* تم روشن (با دکمه یا تنظیم گوشی) */
+:root[data-theme="light"] {
+    color-scheme: light;
+
+    --text: #14181c;
+    --fg: #23272b;
+    --muted: #3d444b;
+    --bio: #1d2227;
+    --shadow: rgba(255, 255, 255, 0.85);
+    --overlay: rgba(240, 246, 243, 0.2);
+    --bg-color: #e8eeeb;
+    --bg-image: url("images/background-light.webp");
+    --avatar-ring: #23272b;
+    --avatar-filter: invert(0.9);
+    --ring-bg: rgba(0, 0, 0, 0.15);
+    --ring-inner: #f1f4f3;
+    --soft: rgba(0, 0, 0, 0.08);
+    --dash: rgba(0, 0, 0, 0.4);
+    --card-bg: rgba(255, 255, 255, 0.55);
+    --card-border: rgba(255, 255, 255, 0.75);
+    --card-shadow: 0 10px 40px rgba(30, 50, 45, 0.18);
+    --stars: 0;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+@font-face {
+    font-family: "font-rooyin";
+    src: url("fonts/font-rooyin.woff") format("woff");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+html {
+    min-height: 100%;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 62px clamp(12px, 3vw, 24px) clamp(12px, 2.5vh, 24px);
+    overflow-x: hidden;
+    background-color: var(--bg-color);
+    color: var(--text);
+    line-height: 1.9;
+    text-align: center;
+    font-family: "font-rooyin", Tahoma, sans-serif;
+    background-image:
+        linear-gradient(var(--overlay), var(--overlay)),
+        var(--bg-image);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+main {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 440px;
+    margin-block: auto;
+    padding: 22px clamp(10px, 3.5vw, 22px) 24px;
+    border: 1px solid var(--card-border);
+    border-radius: 28px;
+    background: var(--card-bg);
+    box-shadow: var(--card-shadow);
+    -webkit-backdrop-filter: blur(14px) saturate(1.2);
+    backdrop-filter: blur(14px) saturate(1.2);
+}
+
+footer {
+    position: relative;
+    z-index: 1;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+/* Avatar */
+.avatar-wrap {
+    position: relative;
+    width: 132px;
+    height: 132px;
+    margin: 0 auto 18px;
+}
+
+.avatar {
+    width: 100%;
+    height: 100%;
+    display: block;
+    border-radius: 100%;
+    object-fit: cover;
+    filter: var(--avatar-filter);
+}
+
+.avatar-wrap::before {
+    content: "";
+    position: absolute;
+    inset: -10px;
+    border: 2.5px dashed var(--avatar-ring);
+    border-radius: 50%;
+    animation: spin 10s linear infinite;
+}
+
+/* Text */
+h1 {
+    margin-bottom: 8px;
+    font-size: clamp(1.1rem, 5.4vw, 1.7rem);
+    white-space: nowrap;
+    font-weight: 700;
+    text-shadow: 0 2px 8px var(--shadow);
+}
+
+.wave {
+    display: inline-block;
+    transform-origin: 70% 70%;
+    animation: wave 2s ease-in-out 1s 2;
+}
+
+.bio {
+    color: var(--bio);
+    font-weight: 500;
+    text-wrap: balance;
+    text-shadow: 0 2px 6px var(--shadow);
+}
+
+.copyright {
+    padding-top: 12px;
+    color: var(--muted);
+    font-size: 0.9rem;
+    text-shadow: 0 2px 6px var(--shadow);
+}
+
+/* Links */
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.social-links a {
+    position: relative;
+    overflow: hidden;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 4px;
+    border: 1.5px solid var(--fg);
+    border-radius: 999px;
+    color: var(--text);
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+    text-shadow: 0 2px 5px var(--shadow);
+    transition: background .3s, color .3s, border-color .3s, transform .35s cubic-bezier(.34, 1.56, .64, 1);
+}
+
+.social-links a i {
+    display: inline-block;
+}
+
+.social-links a:focus-visible,
+.mail:focus-visible,
+.copy:focus-visible {
+    outline: 2px solid var(--fg);
+    outline-offset: 3px;
+}
+
+.social-links a:active {
+    transform: translateY(0) scale(.95);
+}
+
+/* Hover فقط روی دستگاه‌هایی که ماوس دارن (تو گوشی گیر نمیکنه) */
+@media (hover: hover) {
+    .telegram:hover { background: var(--telegram); color: #fff; transform: translateY(-2px); }
+    .github:hover   { background: var(--github);   color: #fff; transform: translateY(-2px); }
+    .coffee:hover   {
+        background: var(--coffee);
+        border-color: var(--coffee-board);
+        color: var(--coffee-board);
+        transform: translateY(-2px);
+    }
+
+    /* انیمیشن آیکون موقع hover (یک‌بار) */
+    .telegram:hover i { animation: tgFloat 0.9s ease-in-out; }
+    .github:hover i   { animation: ghPulse 0.9s ease-in-out; }
+    .coffee:hover i   { animation: coffeeWiggle 0.9s ease-in-out; }
+}
+
+/* رنگ موقع کلیک/لمس (روی گوشی) و فوکوس کیبورد */
+.telegram:active, .telegram:focus-visible { background: var(--telegram); color: #fff; }
+.github:active,   .github:focus-visible   { background: var(--github);   color: #fff; }
+.coffee:active,   .coffee:focus-visible   {
+    background: var(--coffee);
+    border-color: var(--coffee-board);
+    color: var(--coffee-board);
+}
+
+/* انیمیشن موقع کلیک (کلاس .clicked رو جاوااسکریپت میذاره) */
+.telegram.clicked i { animation: tgSend 0.7s ease-in-out; }
+.github.clicked i   { animation: ghSpin 0.65s cubic-bezier(.34, 1.56, .64, 1); }
+.coffee.clicked i   { animation: coffeePour 0.75s ease-in-out; }
+
+.ripple {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.35);
+    transform: scale(0);
+    pointer-events: none;
+    animation: ripple 0.6s ease-out forwards;
+}
+
+/* Sections */
+.section {
+    margin-top: 28px;
+}
+
+.section h2 {
+    margin-bottom: 10px;
+    color: var(--bio);
+    font-size: 1rem;
+    font-weight: 700;
+    text-shadow: 0 2px 6px var(--shadow);
+}
+
+/* Skills */
+@property --p {
+    syntax: "<integer>";
+    inherits: true;
+    initial-value: 0;
+}
+
+.skills {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    list-style: none;
+}
+
+.skill {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 4px 10px;
+    border: 1.5px solid var(--fg);
+    border-radius: 22px;
+    font-size: clamp(11.5px, 3.4vw, 13px);
+    font-weight: 700;
+    line-height: 1.5;
+    text-shadow: 0 2px 5px var(--shadow);
+}
+
+.skill-title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+}
+
+.skill-title i {
+    color: var(--c);
+    font-size: 1.15em;
+}
+
+.skill-name {
+    direction: ltr;
+}
+
+.ring {
+    position: relative;
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: conic-gradient(var(--c) calc(var(--p) * 1%), var(--ring-bg) 0);
+    animation: fillRing 1.6s cubic-bezier(.22, .8, .3, 1) 1s both;
+}
+
+.ring::before {
+    content: "";
+    position: absolute;
+    inset: 3.5px;
+    border-radius: 50%;
+    background: var(--ring-inner);
+}
+
+.ring b {
+    position: relative;
+    counter-reset: n var(--p);
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1;
+    direction: ltr;
+}
+
+.ring b::after {
+    content: counter(n) "%";
+}
+
+/* فقط مقدار شروع رو میدیم؛ مقدار پایانی همون --p روی li هست */
+@keyframes fillRing {
+    from { --p: 0; }
+}
+
+/* Projects */
+.projects-empty {
+    padding: 18px 12px;
+    border: 1.5px dashed var(--dash);
+    border-radius: 18px;
+    color: var(--muted);
+    text-shadow: 0 2px 5px var(--shadow);
+}
+
+.projects-empty i {
+    margin-inline-end: 6px;
+}
+
+/* Contact */
+.contact {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.mail {
+    flex: 1;
+    min-width: 0;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border: 1.5px solid var(--fg);
+    border-radius: 999px;
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    text-shadow: 0 2px 5px var(--shadow);
+    transition: background .3s, transform .35s cubic-bezier(.34, 1.56, .64, 1);
+}
+
+.mail span {
+    min-width: 0;
+    direction: ltr;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.copy {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border: 1.5px solid var(--fg);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--text);
+    font: inherit;
+    font-size: 15px;
+    cursor: pointer;
+    transition: background .3s, border-color .3s, color .3s, transform .35s cubic-bezier(.34, 1.56, .64, 1);
+}
+
+.mail:active, .copy:active {
+    background: var(--soft);
+    transform: scale(.95);
+}
+
+.copy.done {
+    background: #22c55e;
+    border-color: #22c55e;
+    color: #fff;
+}
+
+@media (hover: hover) {
+    .mail:hover, .copy:hover {
+        background: var(--soft);
+        transform: translateY(-2px);
+    }
+
+    .copy.done:hover {
+        background: #22c55e;
+    }
+}
+
+
+/* Theme toggle */
+.theme-toggle {
+    position: fixed;
+    top: max(12px, env(safe-area-inset-top));
+    left: 14px;
+    z-index: 5;
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    border: 1.5px solid var(--fg);
+    border-radius: 50%;
+    background: var(--card-bg);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    color: var(--text);
+    font-size: 17px;
+    cursor: pointer;
+    transition: transform .35s cubic-bezier(.34, 1.56, .64, 1), background .3s;
+}
+
+.theme-toggle i {
+    grid-area: 1 / 1;
+    transition: transform .5s cubic-bezier(.34, 1.56, .64, 1), opacity .3s;
+}
+
+.theme-toggle .fa-sun  { color: #facc15; }
+.theme-toggle .fa-moon { color: #475569; }
+
+/* دکمه همیشه آیکونِ تمی رو نشون میده که بهش میریم */
+:root[data-theme="dark"]  .theme-toggle .fa-moon,
+:root[data-theme="light"] .theme-toggle .fa-sun {
+    opacity: 0;
+    transform: rotate(-90deg) scale(.4);
+}
+
+.theme-toggle:active {
+    transform: scale(.92);
+}
+
+.theme-toggle:focus-visible {
+    outline: 2px solid var(--fg);
+    outline-offset: 3px;
+}
+
+@media (hover: hover) {
+    .theme-toggle:hover { transform: translateY(-2px); }
+}
+
+/* Stars (فقط تم تاریک) */
+.stars {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: var(--stars);
+    transition: opacity .6s;
+}
+
+.stars::before,
+.stars::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-radius: 50%;
+    background: transparent;
+}
+
+.stars::before {
+    width: 1.5px;
+    height: 1.5px;
+    box-shadow:
+        32.7vw 11.1vh #fff,
+        64.8vw 5.9vh #fff,
+        53.5vw 25.5vh #fff,
+        6.7vw 35.0vh #fff,
+        4.7vw 30.1vh #fff,
+        7.8vw 7.1vh #fff,
+        42.6vw 56.4vh #fff,
+        13.1vw 16.0vh #fff,
+        62.5vw 64.5vh #fff,
+        57.6vw 27.6vh #fff,
+        96.7vw 4.1vh #fff,
+        85.1vw 20.4vh #fff,
+        15.1vw 8.9vh #fff,
+        31.2vw 55.7vh #fff,
+        18.7vw 40.0vh #fff,
+        63.6vw 26.0vh #fff,
+        54.7vw 5.2vh #fff,
+        6.8vw 14.8vh #fff,
+        67.7vw 29.6vh #fff,
+        31.8vw 40.2vh #fff,
+        45.4vw 21.1vh #fff,
+        78.8vw 47.8vh #fff,
+        24.9vw 39.5vh #fff,
+        52.5vw 59.6vh #fff,
+        72.5vw 20.3vh #fff,
+        97.1vw 8.9vh #fff,
+        42.0vw 51.7vh #fff,
+        15.9vw 33.8vh #fff,
+        4.8vw 45.8vh #fff,
+        75.9vw 39.4vh #fff,
+        86.8vw 22.0vh #fff,
+        69.1vw 40.8vh #fff,
+        57.8vw 31.6vh #fff,
+        83.3vw 64.3vh #fff,
+        47.5vw 45.5vh #fff,
+        6.9vw 48.0vh #fff,
+        64.4vw 67.5vh #fff,
+        81.5vw 20.1vh #fff,
+        38.8vw 45.8vh #fff,
+        3.2vw 31.9vh #fff,
+        17.5vw 8.8vh #fff,
+        6.8vw 52.5vh #fff,
+        13.7vw 17.6vh #fff,
+        39.3vw 59.4vh #fff,
+        8.9vw 31.1vh #fff,
+        54.8vw 60.2vh #fff,
+        81.3vw 58.9vh #fff,
+        28.3vw 28.8vh #fff,
+        36.2vw 60.2vh #fff,
+        94.9vw 11.1vh #fff,
+        18.3vw 16.5vh #fff,
+        23.9vw 33.5vh #fff,
+        58.7vw 18.6vh #fff,
+        1.4vw 29.1vh #fff,
+        37.2vw 38.9vh #fff,
+        94.4vw 47.3vh #fff,
+        51.5vw 42.4vh #fff,
+        67.3vw 4.6vh #fff,
+        89.2vw 53.3vh #fff,
+        86.7vw 54.5vh #fff;
+    animation: twinkle 4s ease-in-out infinite;
+}
+
+.stars::after {
+    width: 2.5px;
+    height: 2.5px;
+    box-shadow:
+        39.5vw 27.7vh #fff,
+        11.1vw 43.5vh #fff,
+        7.1vw 5.5vh #fff,
+        21.5vw 11.9vh #fff,
+        34.3vw 4.5vh #fff,
+        1.0vw 11.1vh #fff,
+        10.9vw 25.4vh #fff,
+        3.5vw 59.6vh #fff,
+        61.2vw 11.0vh #fff,
+        25.7vw 24.3vh #fff,
+        36.7vw 9.2vh #fff,
+        84.2vw 67.5vh #fff,
+        46.7vw 33.4vh #fff,
+        9.4vw 7.8vh #fff,
+        34.6vw 18.7vh #fff,
+        82.2vw 11.8vh #fff,
+        3.3vw 64.7vh #fff,
+        52.8vw 10.8vh #fff,
+        54.2vw 2.8vh #fff,
+        52.8vw 66.6vh #fff,
+        85.6vw 47.6vh #fff,
+        26.6vw 25.6vh #fff;
+    animation: twinkle 6s ease-in-out 1.5s infinite;
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: .3; }
+    50%      { opacity: 1; }
+}
+
+/* انیمیشن دایره‌ای عوض‌شدن تم */
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+}
+
+::view-transition-old(root) { z-index: 1; }
+::view-transition-new(root) { z-index: 2; }
+
+/* Animations */
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes wave {
+    0%, 60%, 100% { transform: rotate(0); }
+    10%, 30%      { transform: rotate(14deg); }
+    20%, 40%      { transform: rotate(-8deg); }
+    50%           { transform: rotate(10deg); }
+}
+
+@keyframes tgFloat {
+    0%, 100% { transform: translate(0, 0) rotate(0); }
+    50%      { transform: translate(2px, -3px) rotate(-10deg); }
+}
+
+@keyframes ghPulse {
+    0%, 100% { transform: scale(1); }
+    50%      { transform: scale(1.2); }
+}
+
+@keyframes coffeeWiggle {
+    0%, 100% { transform: rotate(0); }
+    25%      { transform: rotate(-14deg); }
+    50%      { transform: rotate(10deg); }
+    75%      { transform: rotate(-6deg); }
+}
+
+@keyframes tgSend {
+    0%   { transform: translate(0, 0) scale(1); opacity: 1; }
+    45%  { transform: translate(18px, -18px) rotate(-15deg) scale(.6); opacity: 0; }
+    46%  { transform: translate(-18px, 18px) scale(.6); opacity: 0; }
+    100% { transform: translate(0, 0) scale(1); opacity: 1; }
+}
+
+@keyframes ghSpin {
+    0%   { transform: rotate(0) scale(1); }
+    50%  { transform: rotate(180deg) scale(1.45); }
+    100% { transform: rotate(360deg) scale(1); }
+}
+
+@keyframes coffeePour {
+    0%   { transform: rotate(0) scale(1); }
+    30%  { transform: rotate(-38deg) scale(1.25); }
+    60%  { transform: rotate(14deg) scale(1.1); }
+    100% { transform: rotate(0) scale(1); }
+}
+
+@keyframes ripple {
+    to { transform: scale(1); opacity: 0; }
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.avatar-wrap  { animation: fadeInUp 0.8s ease-out both; }
+h1            { animation: fadeInUp 0.8s ease-out 0.15s both; }
+.bio          { animation: fadeInUp 0.8s ease-out 0.3s both; }
+.section      { animation: fadeInUp 0.8s ease-out 0.6s both; }
+.copyright    { animation: fadeInUp 0.8s ease-out 0.8s both; }
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* Compact layout for short screens */
+@media (max-height: 750px) {
+    main {
+        padding: 16px clamp(10px, 3.5vw, 18px) 18px;
+    }
+
+    .avatar-wrap {
+        width: 110px;
+        height: 110px;
+        margin-bottom: 12px;
+    }
+
+    h1 {
+        font-size: clamp(1.05rem, 4.8vw, 1.35rem);
+        margin-bottom: 6px;
+    }
+
+    .bio {
+        font-size: 0.9rem;
+    }
+
+    .social-links a {
+        font-size: 13px;
+        padding: 7px 3px;
+    }
+
+    .section {
+        margin-top: 20px;
+    }
+
+    .skill {
+        font-size: 12px;
+        padding: 6px 4px 8px;
+    }
+
+    .ring {
+        width: 36px;
+        height: 36px;
+    }
+
+    .ring b {
+        font-size: 9px;
+    }
+
+    .mail {
+        font-size: 12.5px;
+    }
+
+    .copyright {
+        padding-top: 8px;
+        font-size: 0.75rem;
+    }
+}
