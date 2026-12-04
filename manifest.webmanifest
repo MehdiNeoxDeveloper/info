@@ -1,0 +1,33 @@
+{
+  "id": "./",
+  "name": "MehdiNeox",
+  "short_name": "MehdiNeox",
+  "description": "سایت شخصی مهدی‌نئوکس، برنامه‌نویس وب و اندروید",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#131618",
+  "theme_color": "#131618",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
