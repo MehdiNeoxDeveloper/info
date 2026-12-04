@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MehdiNeox</title>
+<meta name="description" content="مهدی‌نئوکس، برنامه‌نویس وب و اندروید. لینک‌های تلگرام، گیت‌هاب، حمایت و راه ارتباطی.">
+<meta name="author" content="MehdiNeox">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" id="theme-color" content="#131618">
+<script>
+/* تنظیم تم و زبان قبل از رندر (جلوگیری از پرش) */
+(function () {
+  var t = null, l = null, h = document.documentElement;
+  try { t = localStorage.getItem("theme"); l = localStorage.getItem("lang"); } catch (e) {}
+  if (t !== "light" && t !== "dark") {
+    t = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+  }
+  h.setAttribute("data-theme", t);
+  /* صفحه‌ی ورود: فقط بار اول هر بازدید و اگه کاربر انیمیشن رو خاموش نکرده */
+  try {
+    if (!sessionStorage.getItem("splash") && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      h.classList.add("splash-on");
+    }
+  } catch (e) {}
+  if (l === "en") { h.setAttribute("lang", "en"); h.setAttribute("dir", "ltr"); }
+  document.getElementById("theme-color").setAttribute("content", t === "light" ? "#e8eeeb" : "#131618");
+})();
+</script>
+
+<!-- PWA -->
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="MehdiNeox">
+
+<!-- فاوآیکون -->
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+
+<!-- پیش‌نمایش لینک تو تلگرام و شبکه‌های اجتماعی -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fa_IR">
+<meta property="og:title" content="MehdiNeox">
+<meta property="og:description" content="برنامه‌نویس وب و اندروید که عاشق ساختن چیزهای ساده و کاربردیه.">
+<meta property="og:url" content="https://mehdineoxdeveloper.github.io/info/">
+<meta property="og:image" content="https://mehdineoxdeveloper.github.io/info/images/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="لوگوی MehdiNeox">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mehdineoxdeveloper.github.io/info/images/og-image.jpg">
+<link rel="canonical" href="https://mehdineoxdeveloper.github.io/info/">
+
+<link rel="preload" href="fonts/font-rooyin.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="images/background.webp" as="image" type="image/webp" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="images/background-light.webp" as="image" type="image/webp" media="(prefers-color-scheme: light)">
+<link rel="stylesheet" href="fontawesome/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- صفحه‌ی ورود (Splash) -->
+  <div class="splash" aria-hidden="true">
+    <div class="splash-core">
+      <svg class="splash-ring" viewBox="0 0 120 120">
+        <circle cx="60" cy="60" r="56" pathLength="100"></circle>
+      </svg>
+      <img class="splash-logo" src="images/logo-wide.webp" alt="" width="104" height="79">
+    </div>
+    <div class="splash-bar"><span></span></div>
+  </div>
+
+  <!-- کلیدهای تم و زبان -->
+  <div class="topbar">
+    <button class="switch theme-switch" type="button" role="switch" aria-checked="false" aria-label="تغییر تم" data-i18n-aria="themeLabel">
+      <span class="track"></span>
+      <span class="knob"><span class="moon"></span><span class="sun"></span></span>
+    </button>
+    <button class="switch lang-switch" type="button" role="switch" aria-checked="false" aria-label="تغییر زبان" data-i18n-aria="langLabel">
+      <span class="track"></span>
+      <span class="knob"></span>
+    </button>
+  </div>
+
+  <div class="stars" aria-hidden="true"></div>
+
+  <main>
+    <div class="avatar-wrap">
+      <img class="avatar" src="images/avatar.webp" alt="مهدی‌نئوکس" width="132" height="132" decoding="async" fetchpriority="high">
+    </div>
+
+    <h1><span data-i18n="hello">سلام، من مهدی‌نئوکس هستم</span> <span class="wave" aria-hidden="true">👋</span></h1>
+
+    <!-- متن چرخان زیر اسم (لیستش تو script.js هست) -->
+    <p class="roles"><span class="role">برنامه‌نویس وب</span></p>
+
+    <div class="meta">
+      <span class="chip" id="greeting"></span>
+      <span class="chip"><span class="dot" aria-hidden="true"></span><span data-i18n="status">آماده‌ی همکاری</span></span>
+    </div>
+
+    <p class="bio" data-i18n="bio">
+      برنامه‌نویس وب تازه‌کار که عاشق ساختن چیزهای ساده و کاربردیه.
+      با HTML ، CSS و JavaScript پروژه می‌سازم، با Sketchware Pro اپ اندروید طراحی می‌کنم
+      و گاهی هم بازی‌های کوچیک مرورگری مثل تتریس می‌نویسم.
+      هر روز یه چیز جدید یاد می‌گیرم و سعی دارم بهترین‌ها رو در اختیارت بزارم.
+    </p>
+
+    <section class="section" aria-labelledby="skills-title">
+      <h2 id="skills-title" data-i18n="skills">مهارت‌ها</h2>
+      <ul class="skills">
+        <li class="skill" style="--c:#38a1f3; --p:80">
+          <span class="skill-title">
+            <i class="fa-brands fa-html5" aria-hidden="true"></i>
+            <span class="skill-name">HTML</span>
+          </span>
+          <span class="ring" role="img" aria-label="80 درصد"><b aria-hidden="true"></b></span>
+        </li>
+        <li class="skill" style="--c:#f97316; --p:70">
+          <span class="skill-title">
+            <i class="fa-brands fa-css3-alt" aria-hidden="true"></i>
+            <span class="skill-name">CSS</span>
+          </span>
+          <span class="ring" role="img" aria-label="70 درصد"><b aria-hidden="true"></b></span>
+        </li>
+        <li class="skill" style="--c:#facc15; --p:50">
+          <span class="skill-title">
+            <i class="fa-brands fa-js" aria-hidden="true"></i>
+            <span class="skill-name">JavaScript</span>
+          </span>
+          <span class="ring" role="img" aria-label="50 درصد"><b aria-hidden="true"></b></span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- مسیر یادگیری (متن‌ها و ترتیبش رو خودت ویرایش کن) -->
+    <section class="section" aria-labelledby="path-title">
+      <h2 id="path-title" data-i18n="path">مسیر یادگیری</h2>
+      <ol class="timeline">
+        <li style="--c:#f97316">
+          <p class="tl-title" data-i18n="tl1t">HTML و CSS</p>
+          <p class="tl-desc" data-i18n="tl1d">شروع مسیر با ساخت صفحه‌های ساده</p>
+        </li>
+        <li style="--c:#facc15">
+          <p class="tl-title" data-i18n="tl2t">JavaScript</p>
+          <p class="tl-desc" data-i18n="tl2d">جون دادن به صفحه‌ها و ساخت ابزارهای کوچیک</p>
+        </li>
+        <li style="--c:#22c55e">
+          <p class="tl-title" data-i18n="tl3t">Sketchware Pro</p>
+          <p class="tl-desc" data-i18n="tl3d">طراحی و ساخت اپ اندروید</p>
+        </li>
+        <li class="current" style="--c:#a78bfa">
+          <p class="tl-title" data-i18n="tl4t">بازی‌های مرورگری</p>
+          <p class="tl-desc" data-i18n="tl4d">مثل تتریس؛ و ادامه دارد…</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- وقتی اولین پروژه آماده شد، فقط کلمه‌ی hidden رو از تگ زیر پاک کن -->
+    <section class="section" aria-labelledby="projects-title" hidden>
+      <h2 id="projects-title" data-i18n="projects">پروژه‌ها</h2>
+      <div class="projects-empty">
+        <i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i>
+        <span data-i18n="projectsSoon">در حال آماده‌سازی… به‌زودی</span>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="contact-title">
+      <h2 id="contact-title" data-i18n="contact">ارتباط با من</h2>
+
+      <nav class="social-links" aria-label="لینک‌ها" data-i18n-aria="linksLabel">
+        <a class="telegram" href="https://t.me/MehdiNeox" target="_blank" rel="noopener">
+          <i class="fa-brands fa-telegram" aria-hidden="true"></i><span data-i18n="telegram">تلگرام</span>
+        </a>
+        <a class="github" href="https://github.com/mehdineoxdeveloper" target="_blank" rel="noopener">
+          <i class="fa-brands fa-github" aria-hidden="true"></i><span data-i18n="github">گیت‌هاب</span>
+        </a>
+        <a class="coffee" href="https://www.coffeebede.com/mehdineox" target="_blank" rel="noopener">
+          <i class="fa-solid fa-mug-hot" aria-hidden="true"></i><span data-i18n="coffee">حمایت</span>
+        </a>
+      </nav>
+
+      <div class="contact">
+        <a class="mail" href="mailto:mehdineox.help@gmail.com">
+          <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+          <span>mehdineox.help@gmail.com</span>
+        </a>
+        <button class="copy" type="button" aria-label="کپی ایمیل" data-i18n-aria="copyEmail" data-copy="mehdineox.help@gmail.com">
+          <i class="fa-solid fa-copy" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <div class="actions">
+        <button class="action share-btn" type="button">
+          <i class="fa-solid fa-share-nodes" aria-hidden="true"></i><span data-i18n="share">اشتراک‌گذاری</span>
+        </button>
+        <button class="action qr-btn" type="button">
+          <i class="fa-solid fa-qrcode" aria-hidden="true"></i><span data-i18n="qr">QR کد</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p class="copyright">Code By MehdiNeox ‹/›</p>
+  </footer>
+
+  <!-- پنجره‌ی QR -->
+  <dialog class="qr-dialog" aria-labelledby="qr-title">
+    <div class="qr-inner">
+      <p id="qr-title" class="qr-title" data-i18n="qrTitle">اسکن کن و سایت رو باز کن</p>
+      <div class="qr-box">
+        <svg class="qr-svg" viewBox="0 0 29 29" shape-rendering="crispEdges" role="img" aria-label="QR code"><path d="M0 0h7v1h-7zM8 0h2v1h-2zM13 0h1v1h-1zM17 0h4v1h-4zM22 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM11 1h1v1h-1zM13 1h1v1h-1zM16 1h1v1h-1zM18 1h1v1h-1zM20 1h1v1h-1zM22 1h1v1h-1zM28 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM11 2h1v1h-1zM13 2h3v1h-3zM18 2h3v1h-3zM22 2h1v1h-1zM24 2h3v1h-3zM28 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM8 3h1v1h-1zM10 3h1v1h-1zM13 3h2v1h-2zM17 3h1v1h-1zM19 3h1v1h-1zM22 3h1v1h-1zM24 3h3v1h-3zM28 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM9 4h2v1h-2zM12 4h8v1h-8zM22 4h1v1h-1zM24 4h3v1h-3zM28 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM9 5h2v1h-2zM13 5h1v1h-1zM19 5h2v1h-2zM22 5h1v1h-1zM28 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h7v1h-7zM8 7h1v1h-1zM10 7h2v1h-2zM17 7h1v1h-1zM0 8h1v1h-1zM2 8h2v1h-2zM5 8h3v1h-3zM10 8h2v1h-2zM14 8h6v1h-6zM22 8h1v1h-1zM25 8h1v1h-1zM27 8h2v1h-2zM2 9h4v1h-4zM9 9h1v1h-1zM11 9h1v1h-1zM13 9h1v1h-1zM16 9h1v1h-1zM18 9h7v1h-7zM28 9h1v1h-1zM0 10h1v1h-1zM2 10h2v1h-2zM6 10h2v1h-2zM9 10h2v1h-2zM12 10h2v1h-2zM17 10h2v1h-2zM20 10h1v1h-1zM22 10h2v1h-2zM26 10h2v1h-2zM3 11h1v1h-1zM5 11h1v1h-1zM8 11h1v1h-1zM12 11h2v1h-2zM15 11h1v1h-1zM18 11h1v1h-1zM20 11h4v1h-4zM28 11h1v1h-1zM0 12h3v1h-3zM4 12h1v1h-1zM6 12h2v1h-2zM9 12h6v1h-6zM17 12h1v1h-1zM20 12h1v1h-1zM25 12h2v1h-2zM1 13h2v1h-2zM8 13h1v1h-1zM11 13h1v1h-1zM14 13h2v1h-2zM17 13h3v1h-3zM22 13h1v1h-1zM26 13h3v1h-3zM3 14h8v1h-8zM14 14h1v1h-1zM16 14h2v1h-2zM19 14h3v1h-3zM26 14h3v1h-3zM0 15h2v1h-2zM5 15h1v1h-1zM10 15h1v1h-1zM12 15h1v1h-1zM18 15h1v1h-1zM20 15h3v1h-3zM27 15h1v1h-1zM0 16h1v1h-1zM2 16h1v1h-1zM4 16h3v1h-3zM8 16h1v1h-1zM11 16h1v1h-1zM13 16h1v1h-1zM20 16h2v1h-2zM23 16h3v1h-3zM27 16h1v1h-1zM2 17h2v1h-2zM7 17h1v1h-1zM10 17h1v1h-1zM12 17h1v1h-1zM15 17h1v1h-1zM17 17h1v1h-1zM20 17h1v1h-1zM23 17h1v1h-1zM25 17h3v1h-3zM0 18h1v1h-1zM2 18h1v1h-1zM5 18h2v1h-2zM12 18h6v1h-6zM23 18h2v1h-2zM26 18h1v1h-1zM2 19h2v1h-2zM7 19h1v1h-1zM9 19h1v1h-1zM11 19h1v1h-1zM16 19h2v1h-2zM21 19h1v1h-1zM26 19h1v1h-1zM1 20h1v1h-1zM4 20h1v1h-1zM6 20h1v1h-1zM8 20h1v1h-1zM10 20h2v1h-2zM17 20h10v1h-10zM8 21h1v1h-1zM10 21h1v1h-1zM12 21h2v1h-2zM16 21h1v1h-1zM18 21h1v1h-1zM20 21h1v1h-1zM24 21h5v1h-5zM0 22h7v1h-7zM8 22h1v1h-1zM11 22h1v1h-1zM13 22h1v1h-1zM18 22h3v1h-3zM22 22h1v1h-1zM24 22h2v1h-2zM27 22h1v1h-1zM0 23h1v1h-1zM6 23h1v1h-1zM8 23h2v1h-2zM12 23h3v1h-3zM16 23h1v1h-1zM18 23h1v1h-1zM20 23h1v1h-1zM24 23h2v1h-2zM0 24h1v1h-1zM2 24h3v1h-3zM6 24h1v1h-1zM9 24h1v1h-1zM11 24h1v1h-1zM17 24h1v1h-1zM20 24h5v1h-5zM26 24h3v1h-3zM0 25h1v1h-1zM2 25h3v1h-3zM6 25h1v1h-1zM8 25h2v1h-2zM13 25h4v1h-4zM20 25h2v1h-2zM23 25h3v1h-3zM28 25h1v1h-1zM0 26h1v1h-1zM2 26h3v1h-3zM6 26h1v1h-1zM8 26h4v1h-4zM13 26h1v1h-1zM16 26h1v1h-1zM19 26h2v1h-2zM23 26h1v1h-1zM26 26h1v1h-1zM28 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM11 27h1v1h-1zM13 27h4v1h-4zM19 27h2v1h-2zM22 27h4v1h-4zM27 27h1v1h-1zM0 28h7v1h-7zM8 28h7v1h-7zM16 28h1v1h-1zM18 28h5v1h-5zM24 28h1v1h-1zM27 28h1v1h-1z" fill="#000"/></svg>
+      </div>
+      <p class="qr-url">mehdineoxdeveloper.github.io/info</p>
+      <button class="action qr-close" type="button" data-i18n="close">بستن</button>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+<!--Powered By MehdiNeox-->
